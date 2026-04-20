@@ -3,654 +3,467 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ETRICKS – CRM Suivi Tallinn 2025</title>
+<title>ETRICKS – CRM Tallinn 2025</title>
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400&family=DM+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0d0f14; --surface: #131620; --surface2: #1a1f2e;
+    --border: rgba(255,255,255,0.07); --border2: rgba(255,255,255,0.12);
+    --text: #e8e9ef; --muted: #6b7280; --muted2: #9ca3af;
+    --red: #e74c3c; --blue: #3b82f6; --green: #22c55e;
+    --purple: #a855f7; --yellow: #f59e0b; --orange: #f97316;
+    --accent: #e94560;
+  }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f2f8; color: #1a1a2e; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
 
+  /* ── HEADER ── */
   header {
-    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
-    color: white;
-    padding: 28px 40px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px;
+    background: linear-gradient(135deg,#0d0f14,#131a2e);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 40px; display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 200; backdrop-filter: blur(16px);
   }
-  .logo { font-size: 2rem; font-weight: 900; letter-spacing: -1px; color: #e94560; }
-  .logo span { color: #fff; }
-  header h1 { font-size: 1.3rem; font-weight: 700; margin-top: 4px; }
-  header p { font-size: 0.85rem; opacity: 0.7; margin-top: 2px; }
-  .header-stats { display: flex; gap: 20px; }
-  .hstat { text-align: center; }
-  .hstat-n { font-size: 1.8rem; font-weight: 800; color: #e94560; }
-  .hstat-l { font-size: 0.7rem; opacity: 0.7; text-transform: uppercase; letter-spacing: 1px; }
+  .logo { font-size: 1.6rem; font-weight: 900; letter-spacing: -1.5px;
+    background: linear-gradient(135deg,#e94560,#ff6b35); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .logo-sub { font-size: 0.65rem; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-top: 2px; }
+  .header-actions { display: flex; gap: 10px; align-items: center; }
+  .btn { padding: 8px 16px; border-radius: 8px; font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.5px; text-transform: uppercase; cursor: pointer; border: none; transition: all 0.15s; font-family: 'DM Sans', sans-serif; }
+  .btn-ghost { background: rgba(255,255,255,0.06); color: var(--muted2); border: 1px solid var(--border); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.1); color: var(--text); }
+  .btn-primary { background: var(--accent); color: white; }
+  .btn-primary:hover { background: #c73652; }
+  .save-indicator { font-size: 0.7rem; color: var(--green); opacity: 0; transition: opacity 0.3s; }
+  .save-indicator.show { opacity: 1; }
 
-  .toolbar {
-    padding: 16px 40px;
-    background: #fff;
-    border-bottom: 1px solid #dde1ef;
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    flex-wrap: wrap;
+  /* ── STATS ── */
+  .stats-bar { display: flex; background: var(--surface); border-bottom: 1px solid var(--border); overflow-x: auto; }
+  .stat { padding: 16px 28px; text-align: center; border-right: 1px solid var(--border); min-width: 110px; flex: 1; }
+  .stat-n { font-size: 1.7rem; font-weight: 900; color: var(--accent); line-height: 1; }
+  .stat-n.green { color: var(--green); }
+  .stat-n.blue { color: var(--blue); }
+  .stat-n.yellow { color: var(--yellow); }
+  .stat-l { font-size: 0.6rem; color: var(--muted); margin-top: 3px; text-transform: uppercase; letter-spacing: 1.5px; }
+
+  /* ── TOOLBAR ── */
+  .toolbar { padding: 12px 40px; background: #0f111a; border-bottom: 1px solid var(--border);
+    display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .filter-btn { padding: 5px 14px; border-radius: 20px; font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.8px; text-transform: uppercase; cursor: pointer; border: 1px solid var(--border);
+    background: transparent; color: var(--muted2); transition: all 0.15s; font-family: 'DM Sans', sans-serif; }
+  .filter-btn:hover, .filter-btn.active { color: white; border-color: transparent; }
+  .filter-btn.all.active    { background: rgba(233,69,96,0.3); border-color: rgba(233,69,96,0.5); color: #e94560; }
+  .filter-btn.sec.active    { background: rgba(231,76,60,0.2); border-color: rgba(231,76,60,0.4); color: var(--red); }
+  .filter-btn.mob.active    { background: rgba(59,130,246,0.2); border-color: rgba(59,130,246,0.4); color: var(--blue); }
+  .filter-btn.inn.active    { background: rgba(34,197,94,0.2); border-color: rgba(34,197,94,0.4); color: var(--green); }
+  .filter-btn.smc.active    { background: rgba(168,85,247,0.2); border-color: rgba(168,85,247,0.4); color: var(--purple); }
+  .filter-btn.tur.active    { background: rgba(245,158,11,0.2); border-color: rgba(245,158,11,0.4); color: var(--yellow); }
+  .separator { width: 1px; height: 20px; background: var(--border); margin: 0 4px; }
+  .search-box { margin-left: auto; padding: 6px 14px; border-radius: 8px;
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--text);
+    font-size: 0.78rem; font-family: 'DM Sans', sans-serif; outline: none; width: 200px; }
+  .search-box:focus { border-color: var(--accent); background: rgba(255,255,255,0.08); }
+  .search-box::placeholder { color: var(--muted); }
+
+  /* ── MAIN ── */
+  main { padding: 28px 40px 60px; }
+  h3.section-title {
+    font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2.5px;
+    color: var(--muted); margin: 36px 0 14px;
+    display: flex; align-items: center; gap: 12px;
   }
-  .toolbar label { font-size: 0.82rem; font-weight: 600; color: #555; }
-  .filter-btn {
-    padding: 6px 14px;
-    border-radius: 20px;
-    border: 2px solid #dde1ef;
-    background: #f0f2f8;
-    cursor: pointer;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: #555;
-    transition: all 0.15s;
+  h3.section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .section-count { background: rgba(255,255,255,0.06); padding: 2px 8px; border-radius: 10px; font-size: 0.6rem; }
+
+  /* ── GRID ── */
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--surface); border-radius: 10px; padding: 18px 20px;
+    border: 1px solid var(--border); border-left: 3px solid var(--accent);
+    position: relative; transition: all 0.18s; display: flex; flex-direction: column; gap: 0;
   }
-  .filter-btn:hover, .filter-btn.active { border-color: #e94560; background: #e94560; color: #fff; }
-  .filter-btn.all.active { background: #1a1a2e; border-color: #1a1a2e; color: #fff; }
+  .card:hover { transform: translateY(-2px); border-color: var(--border2); background: var(--surface2); }
+  .card[data-cat="Sécurité"]       { border-left-color: var(--red); }
+  .card[data-cat="Mobilité / Tech"]{ border-left-color: var(--blue); }
+  .card[data-cat="Innovation"]     { border-left-color: var(--green); }
+  .card[data-cat="Smart City"]     { border-left-color: var(--purple); }
+  .card[data-cat="Tourisme"]       { border-left-color: var(--yellow); }
+  .card.hidden { display: none; }
 
-  .progress-bar-wrap {
-    padding: 16px 40px 0;
-    background: #fff;
+  /* ── CARD CONTENT ── */
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+  .card-identity { flex: 1; min-width: 0; padding-right: 10px; }
+  .card-name { font-size: 0.95rem; font-weight: 700; color: #f1f2f6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card-title { font-size: 0.74rem; color: var(--muted); margin-top: 1px; }
+  .card-org { font-size: 0.8rem; font-weight: 600; color: var(--muted2); margin-top: 6px; margin-bottom: 10px; }
+  .cat-badge {
+    flex-shrink: 0; padding: 3px 10px; border-radius: 20px;
+    font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; white-space: nowrap;
   }
-  .progress-label { font-size: 0.78rem; color: #777; margin-bottom: 6px; }
-  .progress-track { height: 8px; background: #e5e9f2; border-radius: 10px; overflow: hidden; display: flex; }
-  .prog-sent { background: #3498db; transition: width 0.4s; }
-  .prog-replied { background: #2ecc71; transition: width 0.4s; }
-  .prog-meeting { background: #e94560; transition: width 0.4s; }
-  .prog-legend { display: flex; gap: 16px; margin-top: 8px; margin-bottom: 16px; }
-  .pl-item { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: #666; }
-  .pl-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .cat-Sécurité       { background: rgba(231,76,60,0.15); color: var(--red); border: 1px solid rgba(231,76,60,0.25); }
+  .cat-Mobilité       { background: rgba(59,130,246,0.15); color: var(--blue); border: 1px solid rgba(59,130,246,0.25); }
+  .cat-Innovation     { background: rgba(34,197,94,0.15); color: var(--green); border: 1px solid rgba(34,197,94,0.25); }
+  .cat-SmartCity      { background: rgba(168,85,247,0.15); color: var(--purple); border: 1px solid rgba(168,85,247,0.25); }
+  .cat-Tourisme       { background: rgba(245,158,11,0.15); color: var(--yellow); border: 1px solid rgba(245,158,11,0.25); }
 
-  main { padding: 24px 40px; }
+  .card-email { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: #60a5fa;
+    margin-bottom: 12px; word-break: break-all; }
+  .card-email a { color: inherit; text-decoration: none; }
+  .card-email a:hover { text-decoration: underline; }
 
-  .section-title {
-    font-size: 0.88rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: #888;
-    margin: 28px 0 12px;
-    border-left: 4px solid #e94560;
-    padding-left: 10px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
+  /* ── EDITABLE FIELDS ── */
+  .card-fields { display: flex; flex-direction: column; gap: 7px; margin-top: auto; }
+  .field-row { display: flex; align-items: center; gap: 8px; }
+  .field-label { font-size: 0.62rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; min-width: 80px; flex-shrink: 0; }
 
-  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.06); margin-bottom: 8px; }
-  thead { background: #1a1a2e; color: #fff; }
-  thead th { padding: 12px 16px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; text-align: left; font-weight: 700; }
-  tbody tr { border-bottom: 1px solid #f0f2f8; transition: background 0.1s; }
-  tbody tr:last-child { border-bottom: none; }
-  tbody tr:hover { background: #fafbff; }
-  tbody td { padding: 12px 16px; font-size: 0.83rem; vertical-align: middle; }
-
-  .contact-name { font-weight: 700; color: #1a1a2e; }
-  .contact-title { font-size: 0.75rem; color: #777; margin-top: 2px; }
-  .company-badge { font-size: 0.78rem; font-weight: 600; color: #333; }
-  .email-link { color: #0f3460; text-decoration: none; font-size: 0.78rem; }
-  .email-link:hover { text-decoration: underline; }
-  .web-form { color: #e67e22; font-size: 0.75rem; font-style: italic; }
-
-  /* Status selector */
+  /* Status select */
   .status-select {
-    padding: 5px 10px;
-    border-radius: 20px;
-    border: 2px solid #dde1ef;
-    font-size: 0.75rem;
-    font-weight: 700;
-    cursor: pointer;
-    appearance: none;
-    -webkit-appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='%23666'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 6px center;
-    padding-right: 22px;
-    transition: all 0.15s;
-    outline: none;
+    flex: 1; padding: 4px 10px; border-radius: 6px; font-size: 0.72rem; font-weight: 600;
+    border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: var(--text);
+    cursor: pointer; font-family: 'DM Sans', sans-serif; outline: none; transition: all 0.15s;
+    appearance: none; -webkit-appearance: none;
   }
-  .status-select.s-pending { background-color: #f5f5f5; border-color: #ddd; color: #888; }
-  .status-select.s-sent { background-color: #e8f4fd; border-color: #3498db; color: #1a6fa0; }
-  .status-select.s-replied { background-color: #e8fdf0; border-color: #2ecc71; color: #1a7a40; }
-  .status-select.s-meeting { background-color: #fde8e8; border-color: #e94560; color: #c0392b; }
-  .status-select.s-noreply { background-color: #fff3e0; border-color: #e67e22; color: #d35400; }
+  .status-select:focus { border-color: var(--accent); }
+  .status-select[data-v="À envoyer"]   { color: var(--muted2); }
+  .status-select[data-v="Envoyé"]      { color: var(--blue); border-color: rgba(59,130,246,0.3); background: rgba(59,130,246,0.08); }
+  .status-select[data-v="Répondu"]     { color: var(--green); border-color: rgba(34,197,94,0.3); background: rgba(34,197,94,0.08); }
+  .status-select[data-v="RDV fixé"]    { color: var(--yellow); border-color: rgba(245,158,11,0.3); background: rgba(245,158,11,0.08); }
+  .status-select[data-v="Non intéressé"]{ color: var(--red); border-color: rgba(231,76,60,0.3); background: rgba(231,76,60,0.08); }
+  .status-select[data-v="Relance J12"] { color: var(--orange); border-color: rgba(249,115,22,0.3); background: rgba(249,115,22,0.08); }
 
-  /* Notes */
-  .notes-cell { max-width: 200px; }
+  /* Date input */
+  .date-input {
+    flex: 1; padding: 4px 10px; border-radius: 6px; font-size: 0.72rem;
+    border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: var(--muted2);
+    font-family: 'DM Mono', monospace; outline: none; transition: border-color 0.15s;
+  }
+  .date-input:focus { border-color: var(--accent); color: var(--text); }
+  .date-input::-webkit-calendar-picker-indicator { filter: invert(0.5); cursor: pointer; }
+
+  /* Note textarea */
   .note-input {
-    width: 100%;
-    padding: 5px 8px;
-    border: 1px solid #dde1ef;
-    border-radius: 6px;
-    font-size: 0.75rem;
-    font-family: inherit;
-    resize: none;
-    min-height: 32px;
-    background: #fafbff;
-    color: #333;
-    transition: border-color 0.15s;
+    width: 100%; padding: 6px 10px; border-radius: 6px; font-size: 0.72rem;
+    border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: var(--muted2);
+    font-family: 'DM Sans', sans-serif; outline: none; resize: none; min-height: 40px;
+    transition: border-color 0.15s; line-height: 1.5;
   }
-  .note-input:focus { outline: none; border-color: #0f3460; background: #fff; }
+  .note-input:focus { border-color: var(--accent); color: var(--text); }
+  .note-input::placeholder { color: var(--muted); font-style: italic; }
 
-  /* Priority */
-  .priority { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.68rem; font-weight: 800; }
-  .p-high { background: #fde8e8; color: #c0392b; }
-  .p-medium { background: #fff3e0; color: #e67e22; }
-  .p-low { background: #e8f8f5; color: #27ae60; }
-
-  /* Category badge */
-  .cat-badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.68rem; font-weight: 800; }
-  .c-security { background: #fde8e8; color: #c0392b; }
-  .c-mobility { background: #e8f4fd; color: #1a6fa0; }
-  .c-innovation { background: #e8fdf0; color: #1a7a40; }
-  .c-smartcity { background: #f3e8fd; color: #7a1a9a; }
-  .c-tourism { background: #fdf8e8; color: #9a7a1a; }
-
-  .date-cell input[type="date"] {
-    border: 1px solid #dde1ef;
-    border-radius: 6px;
-    padding: 4px 8px;
-    font-size: 0.75rem;
-    font-family: inherit;
-    color: #333;
-    background: #fafbff;
-    cursor: pointer;
+  /* ── PRIORITY ── */
+  .priority-row { margin-top: 10px; display: flex; gap: 6px; align-items: center; }
+  .priority-dot {
+    width: 8px; height: 8px; border-radius: 50%; cursor: pointer;
+    border: 1.5px solid var(--border); transition: all 0.15s;
   }
-  .date-cell input[type="date"]:focus { outline: none; border-color: #0f3460; }
+  .priority-dot.active-high   { background: var(--red); border-color: var(--red); box-shadow: 0 0 6px var(--red); }
+  .priority-dot.active-medium { background: var(--yellow); border-color: var(--yellow); box-shadow: 0 0 6px var(--yellow); }
+  .priority-dot.active-low    { background: var(--green); border-color: var(--green); box-shadow: 0 0 6px var(--green); }
+  .priority-label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
 
-  .save-btn {
-    margin: 20px 0;
-    padding: 10px 24px;
-    background: #1a1a2e;
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    font-size: 0.85rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background 0.15s;
-  }
-  .save-btn:hover { background: #0f3460; }
-  .save-confirm { font-size: 0.78rem; color: #2ecc71; margin-left: 12px; display: none; }
-
-  .hidden-row { display: none; }
-
-  footer { text-align: center; padding: 24px; color: #aaa; font-size: 0.75rem; border-top: 1px solid #e5e9f2; margin-top: 20px; }
-
-  @media (max-width: 768px) {
-    main, .toolbar, header { padding-left: 16px; padding-right: 16px; }
-    table { display: block; overflow-x: auto; }
-  }
+  /* ── FOOTER ── */
+  footer { text-align: center; padding: 28px; color: var(--muted); font-size: 0.72rem;
+    border-top: 1px solid var(--border); margin-top: 40px; }
+  footer strong { color: #4b5563; }
 </style>
 </head>
 <body>
 
 <header>
   <div>
-    <div class="logo">E<span>TRICKS</span></div>
-    <h1>CRM Suivi – Mission Tallinn 2025</h1>
-    <p>Tableau de bord prospection Estonie · mdurand.contactpm@gmail.com</p>
+    <div class="logo">ETRICKS</div>
+    <div class="logo-sub">Mission Estonie · Tallinn 2025 · CRM v3</div>
   </div>
-  <div class="header-stats">
-    <div class="hstat"><div class="hstat-n" id="stat-total">15</div><div class="hstat-l">Contacts</div></div>
-    <div class="hstat"><div class="hstat-n" id="stat-sent">0</div><div class="hstat-l">Envoyés</div></div>
-    <div class="hstat"><div class="hstat-n" id="stat-replied">0</div><div class="hstat-l">Réponses</div></div>
-    <div class="hstat"><div class="hstat-n" id="stat-meeting">0</div><div class="hstat-l">RDV</div></div>
+  <div class="header-actions">
+    <span class="save-indicator" id="saveIndicator">✓ Sauvegardé</span>
+    <button class="btn btn-ghost" onclick="exportData()">⬇ Exporter JSON</button>
+    <button class="btn btn-ghost" onclick="importData()">⬆ Importer JSON</button>
+    <button class="btn btn-primary" onclick="resetAll()">↺ Réinitialiser</button>
   </div>
 </header>
 
-<div class="progress-bar-wrap">
-  <div class="progress-label">Progression globale de la prospection</div>
-  <div class="progress-track">
-    <div class="prog-sent" id="prog-sent" style="width:0%"></div>
-    <div class="prog-replied" id="prog-replied" style="width:0%"></div>
-    <div class="prog-meeting" id="prog-meeting" style="width:0%"></div>
-  </div>
-  <div class="prog-legend">
-    <div class="pl-item"><div class="pl-dot" style="background:#3498db"></div>Email envoyé</div>
-    <div class="pl-item"><div class="pl-dot" style="background:#2ecc71"></div>Réponse reçue</div>
-    <div class="pl-item"><div class="pl-dot" style="background:#e94560"></div>RDV confirmé</div>
-  </div>
+<div class="stats-bar">
+  <div class="stat"><div class="stat-n" id="statTotal">49</div><div class="stat-l">Contacts</div></div>
+  <div class="stat"><div class="stat-n blue" id="statSent">0</div><div class="stat-l">Envoyés</div></div>
+  <div class="stat"><div class="stat-n green" id="statReplied">0</div><div class="stat-l">Réponses</div></div>
+  <div class="stat"><div class="stat-n yellow" id="statRdv">0</div><div class="stat-l">RDV fixés</div></div>
+  <div class="stat"><div class="stat-n" id="statPending">49</div><div class="stat-l">À envoyer</div></div>
+  <div class="stat"><div class="stat-n">5</div><div class="stat-l">Catégories</div></div>
+  <div class="stat"><div class="stat-n">5</div><div class="stat-l">Templates</div></div>
 </div>
 
 <div class="toolbar">
-  <label>Filtrer :</label>
-  <button class="filter-btn all active" onclick="filterContacts('all')">🌐 Tous (15)</button>
-  <button class="filter-btn" onclick="filterContacts('security')">🔴 Sécurité (2)</button>
-  <button class="filter-btn" onclick="filterContacts('mobility')">🔵 Mobilité (3)</button>
-  <button class="filter-btn" onclick="filterContacts('innovation')">🟢 Innovation (4)</button>
-  <button class="filter-btn" onclick="filterContacts('smartcity')">🟣 Smart City (3)</button>
-  <button class="filter-btn" onclick="filterContacts('tourism')">🟡 Tourisme (3)</button>
+  <button class="filter-btn all active" data-filter="all" onclick="filterCards(this)">Tous</button>
+  <div class="separator"></div>
+  <button class="filter-btn sec" data-filter="Sécurité" onclick="filterCards(this)">🔴 Sécurité</button>
+  <button class="filter-btn mob" data-filter="Mobilité / Tech" onclick="filterCards(this)">🔵 Mobilité</button>
+  <button class="filter-btn inn" data-filter="Innovation" onclick="filterCards(this)">🟢 Innovation</button>
+  <button class="filter-btn smc" data-filter="Smart City" onclick="filterCards(this)">🟣 Smart City</button>
+  <button class="filter-btn tur" data-filter="Tourisme" onclick="filterCards(this)">🟡 Tourisme</button>
+  <div class="separator"></div>
+  <button class="filter-btn" data-filter="Envoyé" onclick="filterStatus(this)">✉ Envoyés</button>
+  <button class="filter-btn" data-filter="Répondu" onclick="filterStatus(this)">✅ Répondus</button>
+  <button class="filter-btn" data-filter="RDV fixé" onclick="filterStatus(this)">📅 RDV</button>
+  <input class="search-box" type="text" placeholder="🔍 Rechercher..." oninput="searchCards(this.value)">
 </div>
 
-<main>
-
-<!-- ===== SÉCURITÉ ===== -->
-<div class="section-title" data-cat="security">🔴 Sécurité / Police</div>
-<table id="tbl-security" data-cat="security">
-  <thead>
-    <tr>
-      <th>Contact</th>
-      <th>Entreprise</th>
-      <th>Email</th>
-      <th>Priorité</th>
-      <th>Statut</th>
-      <th>Date envoi</th>
-      <th>Notes</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr data-cat="security">
-      <td><div class="contact-name">Veiko Kommusaar</div><div class="contact-title">Head of Border Guard</div></td>
-      <td><div class="company-badge">🏛️ PPA – Police & Border Guard Board</div></td>
-      <td><a href="mailto:info@politsei.ee" class="email-link">info@politsei.ee</a></td>
-      <td><span class="priority p-high">Haute</span></td>
-      <td><select class="status-select s-pending" onchange="updateStatus(this)">
-        <option value="s-pending">⬜ En attente</option>
-        <option value="s-sent">📤 Email envoyé</option>
-        <option value="s-replied">✅ Réponse reçue</option>
-        <option value="s-meeting">📅 RDV confirmé</option>
-        <option value="s-noreply">❌ Pas de réponse</option>
-      </select></td>
-      <td class="date-cell"><input type="date"></td>
-      <td class="notes-cell"><textarea class="note-input" placeholder="Notes…" rows="2"></textarea></td>
-    </tr>
-    <tr data-cat="security">
-      <td><div class="contact-name">Egert Belitšev</div><div class="contact-title">Director General</div></td>
-      <td><div class="company-badge">🏛️ PPA – Police & Border Guard Board</div></td>
-      <td><a href="mailto:info@politsei.ee" class="email-link">info@politsei.ee</a></td>
-      <td><span class="priority p-medium">Moyenne</span></td>
-      <td><select class="status-select s-pending" onchange="updateStatus(this)">
-        <option value="s-pending">⬜ En attente</option>
-        <option value="s-sent">📤 Email envoyé</option>
-        <option value="s-replied">✅ Réponse reçue</option>
-        <option value="s-meeting">📅 RDV confirmé</option>
-        <option value="s-noreply">❌ Pas de réponse</option>
-      </select></td>
-      <td class="date-cell"><input type="date"></td>
-      <td class="notes-cell"><textarea class="note-input" placeholder="Notes…" rows="2"></textarea></td>
-    </tr>
-  </tbody>
-</table>
-
-<!-- ===== TECH / MOBILITÉ ===== -->
-<div class="section-title" data-cat="mobility">🔵 Tech / Mobilité</div>
-<table id="tbl-mobility" data-cat="mobility">
-  <thead>
-    <tr>
-      <th>Contact</th>
-      <th>Entreprise</th>
-      <th>Email</th>
-      <th>Priorité</th>
-      <th>Statut</th>
-      <th>Date envoi</th>
-      <th>Notes</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr data-cat="mobility">
-      <td><div class="contact-name">Kristjan Maruste</div><div class="contact-title">CEO & Co-Founder · Forbes 30U30</div></td>
-      <td><div class="company-badge">⚡ Kõu Mobility Group (Comodule / Tuul / Äike)</div></td>
-      <td><a href="mailto:kristjan@comodule.com" class="email-link">kristjan@comodule.com</a></td>
-      <td><span class="priority p-high">Haute ⭐</span></td>
-      <td><select class="status-select s-pending" onchange="updateStatus(this)">
-        <option value="s-pending">⬜ En attente</option>
-        <option value="s-sent">📤 Email envoyé</option>
-        <option value="s-replied">✅ Réponse reçue</option>
-        <option value="s-meeting">📅 RDV confirmé</option>
-        <option value="s-noreply">❌ Pas de réponse</option>
-      </select></td>
-      <td class="date-cell"><input type="date"></td>
-      <td class="notes-cell"><textarea class="note-input" placeholder="Notes…" rows="2"></textarea></td>
-    </tr>
-    <tr data-cat="mobility">
-      <td><div class="contact-name">Jaan Kekišev</div><div class="contact-title">CEO</div></td>
-      <td><div class="company-badge">🛴 Tuul Mobility OÜ</div></td>
-      <td><a href="mailto:marketing@tuulride.ee" class="email-link">marketing@tuulride.ee</a></td>
-      <td><span class="priority p-medium">Moyenne</span></td>
-      <td><select class="status-select s-pending" onchange="updateStatus(this)">
-        <option value="s-pending">⬜ En attente</option>
-        <option value="s-sent">📤 Email envoyé</option>
-        <option value="s-replied">✅ Réponse reçue</option>
-        <option value="s-meeting">📅 RDV confirmé</option>
-        <option value="s-noreply">❌ Pas de réponse</option>
-      </select></td>
-      <td class="date-cell"><input type="date"></td>
-      <td class="notes-cell"><textarea class="note-input" placeholder="Notes…" rows="2"></textarea></td>
-    </tr>
-    <tr data-cat="mobility">
-      <td><div class="contact-name">Équipe Comodule</div><div class="contact-title">IoT Fleet Solutions</div></td>
-      <td><div class="company-badge">📡 Comodule OÜ</div></td>
-      <td><a href="mailto:info@comodule.com" class="email-link">info@comodule.com</a></td>
-      <td><span class="priority p-medium">Moyenne</span></td>
-      <td><select class="status-select s-pending" onchange="updateStatus(this)">
-        <option value="s-pending">⬜ En attente</option>
-        <option value="s-sent">📤 Email envoyé</option>
-        <option value="s-replied">✅ Réponse reçue</option>
-        <option value="s-meeting">📅 RDV confirmé</option>
-        <option value="s-noreply">❌ Pas de réponse</option>
-      </select></td>
-      <td class="date-cell"><input type="date"></td>
-      <td class="notes-cell"><textarea class="note-input" placeholder="Notes…" rows="2"></textarea></td>
-    </tr>
-  </tbody>
-</table>
-
-<!-- ===== INNOVATION ===== -->
-<div class="section-title" data-cat="innovation">🟢 Innovation</div>
-<table id="tbl-innovation" data-cat="innovation">
-  <thead>
-    <tr>
-      <th>Contact</th>
-      <th>Entreprise</th>
-      <th>Email</th>
-      <th>Priorité</th>
-      <th>Statut</th>
-      <th>Date envoi</th>
-      <th>Notes</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr data-cat="innovation">
-      <td><div class="contact-name">Joonas Vänto</div><div class="contact-title">Director</div></td>
-      <td><div class="company-badge">🌍 Invest in Estonia (Enterprise Estonia)</div></td>
-      <td><span class="web-form">⚠️ Formulaire web uniquement<br><a href="https://investinestonia.com" target="_blank" style="color:#e67e22">investinestonia.com</a></span></td>
-      <td><span class="priority p-high">Haute ⭐</span></td>
-      <td><select class="status-select s-pending" onchange="updateStatus(this)">
-        <option value="s-pending">⬜ En attente</option>
-        <option value="s-sent">📤 Formulaire envoyé</option>
-        <option value="s-replied">✅ Réponse reçue</option>
-        <option value="s-meeting">📅 RDV confirmé</option>
-        <option value="s-noreply">❌ Pas de réponse</option>
-      </select></td>
-      <td class="date-cell"><input type="date"></td>
-      <td class="notes-cell"><textarea class="note-input" placeholder="Brouillon Gmail ⚠️ disponible – copier dans formulaire web" rows="2">Brouillon Gmail ⚠️ – copier dans formulaire web</textarea></td>
-    </tr>
-    <tr data-cat="innovation">
-      <td><div class="contact-name">Mariann Proos</div><div class="contact-title">Program Manager</div></td>
-      <td><div class="company-badge">🚀 Startup Estonia</div></td>
-      <td><a href="mailto:info@startupestonia.ee" class="email-link">info@startupestonia.ee</a></td>
-      <td><span class="priority p-medium">Moyenne</span></td>
-      <td><select class="status-select s-pending" onchange="updateStatus(this)">
-        <option value="s-pending">⬜ En attente</option>
-        <option value="s-sent">📤 Email envoyé</option>
-        <option value="s-replied">✅ Réponse reçue</option>
-        <option value="s-meeting">📅 RDV confirmé</option>
-        <option value="s-noreply">❌ Pas de réponse</option>
-      </select></td>
-      <td class="date-cell"><input type="date"></td>
-      <td class="notes-cell"><textarea class="note-input" placeholder="Notes…" rows="2"></textarea></td>
-    </tr>
-    <tr data-cat="innovation">
-      <td><div class="contact-name">Agnes Roos</div><div class="contact-title">Head of Business Development</div></td>
-      <td><div class="company-badge">🔬 Tehnopol – Science & Business Park</div></td>
-      <td><a href="mailto:info@tehnopol.ee" class="email-link">info@tehnopol.ee</a></td>
-      <td><span class="priority p-medium">Moyenne</span></td>
-      <td><select class="status-select s-pending" onchange="updateStatus(this)">
-        <option value="s-pending">⬜ En attente</option>
-        <option value="s-sent">📤 Email envoyé</option>
-        <option value="s-replied">✅ Réponse reçue</option>
-        <option value="s-meeting">📅 RDV confirmé</option>
-        <option value="s-noreply">❌ Pas de réponse</option>
-      </select></td>
-      <td class="date-cell"><input type="date"></td>
-      <td class="notes-cell"><textarea class="note-input" placeholder="Notes…" rows="2"></textarea></td>
-    </tr>
-    <tr data-cat="innovation">
-      <td><div class="contact-name">Kristi Jõeäär</div><div class="contact-title">Head of Marketing & Communications</div></td>
-      <td><div class="company-badge">🔬 Tehnopol – Science & Business Park</div></td>
-      <td><a href="mailto:info@tehnopol.ee" class="email-link">info@tehnopol.ee <span style="color:#999;font-size:0.7rem">(att. K. Jõeäär)</span></a></td>
-      <td><span class="priority p-low">Basse</span></td>
-      <td><select class="status-select s-pending" onchange="updateStatus(this)">
-        <option value="s-pending">⬜ En attente</option>
-        <option value="s-sent">📤 Email envoyé</option>
-        <option value="s-replied">✅ Réponse reçue</option>
-        <option value="s-meeting">📅 RDV confirmé</option>
-        <option value="s-noreply">❌ Pas de réponse</option>
-      </select></td>
-      <td class="date-cell"><input type="date"></td>
-      <td class="notes-cell"><textarea class="note-input" placeholder="Notes…" rows="2"></textarea></td>
-    </tr>
-  </tbody>
-</table>
-
-<!-- ===== SMART CITY ===== -->
-<div class="section-title" data-cat="smartcity">🟣 Smart City</div>
-<table id="tbl-smartcity" data-cat="smartcity">
-  <thead>
-    <tr>
-      <th>Contact</th>
-      <th>Entreprise</th>
-      <th>Email</th>
-      <th>Priorité</th>
-      <th>Statut</th>
-      <th>Date envoi</th>
-      <th>Notes</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr data-cat="smartcity">
-      <td><div class="contact-name">Équipe FinEst Centre</div><div class="contact-title">Smart City R&D</div></td>
-      <td><div class="company-badge">🏙️ FinEst Centre for Smart Cities (TalTech)</div></td>
-      <td><a href="mailto:finest@taltech.ee" class="email-link">finest@taltech.ee</a></td>
-      <td><span class="priority p-medium">Moyenne</span></td>
-      <td><select class="status-select s-pending" onchange="updateStatus(this)">
-        <option value="s-pending">⬜ En attente</option>
-        <option value="s-sent">📤 Email envoyé</option>
-        <option value="s-replied">✅ Réponse reçue</option>
-        <option value="s-meeting">📅 RDV confirmé</option>
-        <option value="s-noreply">❌ Pas de réponse</option>
-      </select></td>
-      <td class="date-cell"><input type="date"></td>
-      <td class="notes-cell"><textarea class="note-input" placeholder="Notes…" rows="2"></textarea></td>
-    </tr>
-    <tr data-cat="smartcity">
-      <td><div class="contact-name">Service Mobilité Municipale</div><div class="contact-title">Urban Mobility Department</div></td>
-      <td><div class="company-badge">🏛️ Tallinn City Government</div></td>
-      <td><a href="mailto:tallinn@tallinn.ee" class="email-link">tallinn@tallinn.ee</a></td>
-      <td><span class="priority p-medium">Moyenne</span></td>
-      <td><select class="status-select s-pending" onchange="updateStatus(this)">
-        <option value="s-pending">⬜ En attente</option>
-        <option value="s-sent">📤 Email envoyé</option>
-        <option value="s-replied">✅ Réponse reçue</option>
-        <option value="s-meeting">📅 RDV confirmé</option>
-        <option value="s-noreply">❌ Pas de réponse</option>
-      </select></td>
-      <td class="date-cell"><input type="date"></td>
-      <td class="notes-cell"><textarea class="note-input" placeholder="Notes…" rows="2"></textarea></td>
-    </tr>
-    <tr data-cat="smartcity">
-      <td><div class="contact-name">City Bike Tallinn</div><div class="contact-title">Mobility Operator</div></td>
-      <td><div class="company-badge">🚲 City Bike Tallinn (Partager OÜ)</div></td>
-      <td><a href="mailto:info@citybike.ee" class="email-link">info@citybike.ee</a></td>
-      <td><span class="priority p-low">Basse</span></td>
-      <td><select class="status-select s-pending" onchange="updateStatus(this)">
-        <option value="s-pending">⬜ En attente</option>
-        <option value="s-sent">📤 Email envoyé</option>
-        <option value="s-replied">✅ Réponse reçue</option>
-        <option value="s-meeting">📅 RDV confirmé</option>
-        <option value="s-noreply">❌ Pas de réponse</option>
-      </select></td>
-      <td class="date-cell"><input type="date"></td>
-      <td class="notes-cell"><textarea class="note-input" placeholder="Notes…" rows="2"></textarea></td>
-    </tr>
-  </tbody>
-</table>
-
-<!-- ===== TOURISME ===== -->
-<div class="section-title" data-cat="tourism">🟡 Tourisme</div>
-<table id="tbl-tourism" data-cat="tourism">
-  <thead>
-    <tr>
-      <th>Contact</th>
-      <th>Entreprise</th>
-      <th>Email</th>
-      <th>Priorité</th>
-      <th>Statut</th>
-      <th>Date envoi</th>
-      <th>Notes</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr data-cat="tourism">
-      <td><div class="contact-name">Shardee Rebas</div><div class="contact-title">Creative Director</div></td>
-      <td><div class="company-badge">🗺️ Visit Estonia (Enterprise Estonia)</div></td>
-      <td><a href="mailto:visitestonia@eas.ee" class="email-link">visitestonia@eas.ee</a></td>
-      <td><span class="priority p-medium">Moyenne</span></td>
-      <td><select class="status-select s-pending" onchange="updateStatus(this)">
-        <option value="s-pending">⬜ En attente</option>
-        <option value="s-sent">📤 Email envoyé</option>
-        <option value="s-replied">✅ Réponse reçue</option>
-        <option value="s-meeting">📅 RDV confirmé</option>
-        <option value="s-noreply">❌ Pas de réponse</option>
-      </select></td>
-      <td class="date-cell"><input type="date"></td>
-      <td class="notes-cell"><textarea class="note-input" placeholder="Notes…" rows="2"></textarea></td>
-    </tr>
-    <tr data-cat="tourism">
-      <td><div class="contact-name">Marianna Bühler</div><div class="contact-title">Country Manager Estonia</div></td>
-      <td><div class="company-badge">🌐 DMC Nordic Estonia</div></td>
-      <td><a href="mailto:marianna@dmc-nordic.com" class="email-link">marianna@dmc-nordic.com</a></td>
-      <td><span class="priority p-medium">Moyenne</span></td>
-      <td><select class="status-select s-pending" onchange="updateStatus(this)">
-        <option value="s-pending">⬜ En attente</option>
-        <option value="s-sent">📤 Email envoyé</option>
-        <option value="s-replied">✅ Réponse reçue</option>
-        <option value="s-meeting">📅 RDV confirmé</option>
-        <option value="s-noreply">❌ Pas de réponse</option>
-      </select></td>
-      <td class="date-cell"><input type="date"></td>
-      <td class="notes-cell"><textarea class="note-input" placeholder="Notes…" rows="2"></textarea></td>
-    </tr>
-    <tr data-cat="tourism">
-      <td><div class="contact-name">Triinu Tammiste</div><div class="contact-title">Contact Principal</div></td>
-      <td><div class="company-badge">🚌 E-Turist (Tour Operator)</div></td>
-      <td><a href="mailto:e-turist@e-turist.ee" class="email-link">e-turist@e-turist.ee</a></td>
-      <td><span class="priority p-low">Basse</span></td>
-      <td><select class="status-select s-pending" onchange="updateStatus(this)">
-        <option value="s-pending">⬜ En attente</option>
-        <option value="s-sent">📤 Email envoyé</option>
-        <option value="s-replied">✅ Réponse reçue</option>
-        <option value="s-meeting">📅 RDV confirmé</option>
-        <option value="s-noreply">❌ Pas de réponse</option>
-      </select></td>
-      <td class="date-cell"><input type="date"></td>
-      <td class="notes-cell"><textarea class="note-input" placeholder="Notes…" rows="2"></textarea></td>
-    </tr>
-  </tbody>
-</table>
-
-<div style="display:flex;align-items:center;margin-top:24px;">
-  <button class="save-btn" onclick="saveData()">💾 Sauvegarder les modifications</button>
-  <span class="save-confirm" id="save-confirm">✅ Sauvegardé localement !</span>
-</div>
-
-</main>
+<main id="mainContent"></main>
 
 <footer>
-  ETRICKS Mission Estonie · Tallinn 2025 · CRM généré le 13 avril 2026 · Données sauvegardées dans le navigateur
+  <p>ETRICKS × Mission Tallinn 2025 — CRM v3 — <strong>49 contacts · Données Excel</strong></p>
+  <p style="margin-top:6px; color: #374151;">Les modifications sont sauvegardées localement. Utilisez Export/Import JSON pour synchroniser avec votre équipe.</p>
 </footer>
 
 <script>
-  // ---- Status update ----
-  function updateStatus(select) {
-    const classes = ['s-pending','s-sent','s-replied','s-meeting','s-noreply'];
-    classes.forEach(c => select.classList.remove(c));
-    select.classList.add(select.value);
+// ── DATA ──────────────────────────────────────────────────────────────────────
+const CONTACTS = [
+  {id:1,  prenom:"Veiko",           nom:"Kommusaar",  org:"PPA – Police & Border Guard Board",         cat:"Sécurité",       email:"info@politsei.ee",                      priorite:"haute",  mail:"Mail 1"},
+  {id:2,  prenom:"Egert",           nom:"Belitšev",   org:"PPA – Police & Border Guard Board",         cat:"Sécurité",       email:"info@politsei.ee",                      priorite:"moyenne",mail:"Mail 1"},
+  {id:3,  prenom:"–",               nom:"–",          org:"PPA – Northern Prefecture",                 cat:"Sécurité",       email:"pohja@politsei.ee",                     priorite:"haute",  mail:"Mail 1"},
+  {id:4,  prenom:"–",               nom:"–",          org:"Estonian Defence Forces",                   cat:"Sécurité",       email:"mil@mil.ee",                            priorite:"basse",  mail:"Mail 1"},
+  {id:5,  prenom:"–",               nom:"–",          org:"Estonian Centre for Defence Investments",   cat:"Sécurité",       email:"info@kaitseinvesteeringud.ee",          priorite:"basse",  mail:"Mail 1"},
+  {id:6,  prenom:"–",               nom:"–",          org:"Estonian Defence League (Kaitseliit)",      cat:"Sécurité",       email:"info@kaitseliit.ee",                    priorite:"moyenne",mail:"Mail 1"},
+  {id:7,  prenom:"–",               nom:"–",          org:"Estonian Rescue Board",                     cat:"Sécurité",       email:"paasteamet@rescue.ee",                  priorite:"moyenne",mail:"Mail 1"},
+  {id:8,  prenom:"Kristjan",        nom:"Maruste",    org:"Comodule / Kõu Mobility Group",             cat:"Mobilité / Tech",email:"kristjan@comodule.com",                 priorite:"haute",  mail:"Mail 2"},
+  {id:9,  prenom:"Teet",            nom:"Praks",      org:"Comodule OÜ",                               cat:"Mobilité / Tech",email:"teet@comodule.com",                     priorite:"haute",  mail:"Mail 2"},
+  {id:10, prenom:"–",               nom:"–",          org:"Comodule OÜ",                               cat:"Mobilité / Tech",email:"info@comodule.com",                     priorite:"haute",  mail:"Mail 2"},
+  {id:11, prenom:"Jaan",            nom:"Kekišev",    org:"Tuul Mobility OÜ",                          cat:"Mobilité / Tech",email:"marketing@tuulride.ee",                 priorite:"moyenne",mail:"Mail 2"},
+  {id:12, prenom:"–",               nom:"–",          org:"Bolt (Partnerships)",                       cat:"Mobilité / Tech",email:"partnerships@bolt.eu",                  priorite:"moyenne",mail:"Mail 2"},
+  {id:13, prenom:"Markus",          nom:"Villig",     org:"Bolt",                                      cat:"Mobilité / Tech",email:"markus@bolt.eu",                        priorite:"moyenne",mail:"Mail 2"},
+  {id:14, prenom:"Sander Sebastian",nom:"Agur",       org:"Clevon",                                    cat:"Mobilité / Tech",email:"sander.agur@clevon.com",                priorite:"moyenne",mail:"Mail 2"},
+  {id:15, prenom:"–",               nom:"–",          org:"Clevon",                                    cat:"Mobilité / Tech",email:"info@clevon.com",                       priorite:"moyenne",mail:"Mail 2"},
+  {id:16, prenom:"–",               nom:"–",          org:"Ampler Bikes / Kõu Group",                  cat:"Mobilité / Tech",email:"info@amplerbikes.com",                  priorite:"basse",  mail:"Mail 2"},
+  {id:17, prenom:"–",               nom:"–",          org:"Äike",                                      cat:"Mobilité / Tech",email:"hello@rideaike.com",                    priorite:"moyenne",mail:"Mail 2"},
+  {id:18, prenom:"–",               nom:"–",          org:"Starship Technologies",                     cat:"Mobilité / Tech",email:"info@starship.xyz",                     priorite:"moyenne",mail:"Mail 2"},
+  {id:19, prenom:"Ahti",            nom:"Heinla",     org:"Starship Technologies",                     cat:"Mobilité / Tech",email:"ahti@starship.xyz",                     priorite:"moyenne",mail:"Mail 2"},
+  {id:20, prenom:"–",               nom:"–",          org:"Omniva (Innovation)",                       cat:"Mobilité / Tech",email:"innovatsioon@omniva.ee",                priorite:"moyenne",mail:"Mail 2"},
+  {id:21, prenom:"–",               nom:"–",          org:"Omniva",                                    cat:"Mobilité / Tech",email:"info@omniva.ee",                        priorite:"moyenne",mail:"Mail 2"},
+  {id:22, prenom:"–",               nom:"–",          org:"Auve Tech",                                 cat:"Mobilité / Tech",email:"info@auvetech.eu",                      priorite:"basse",  mail:"Mail 2"},
+  {id:23, prenom:"–",               nom:"–",          org:"Enefit Volt",                               cat:"Mobilité / Tech",email:"partnervolt@enefit.ee",                 priorite:"basse",  mail:"Mail 2"},
+  {id:24, prenom:"–",               nom:"–",          org:"Estonian Transport Administration",         cat:"Mobilité / Tech",email:"info@transpordiamet.ee",                priorite:"basse",  mail:"Mail 2"},
+  {id:25, prenom:"Joonas",          nom:"Vänto",      org:"Invest in Estonia",                         cat:"Innovation",     email:"investinestonia@eas.ee",                priorite:"haute",  mail:"Mail 3"},
+  {id:26, prenom:"–",               nom:"–",          org:"Invest in Estonia",                         cat:"Innovation",     email:"investinestonia@eas.ee",                priorite:"haute",  mail:"Mail 3"},
+  {id:27, prenom:"–",               nom:"–",          org:"Enterprise Estonia (EAS)",                  cat:"Innovation",     email:"eas@eas.ee",                            priorite:"moyenne",mail:"Mail 3"},
+  {id:28, prenom:"Mariann",         nom:"Proos",      org:"Startup Estonia",                           cat:"Innovation",     email:"info@startupestonia.ee",                priorite:"moyenne",mail:"Mail 3"},
+  {id:29, prenom:"–",               nom:"–",          org:"Startup Estonia",                           cat:"Innovation",     email:"info@startupestonia.ee",                priorite:"moyenne",mail:"Mail 3"},
+  {id:30, prenom:"Agnes",           nom:"Roos",       org:"Tehnopol",                                  cat:"Innovation",     email:"info@tehnopol.ee",                      priorite:"moyenne",mail:"Mail 3"},
+  {id:31, prenom:"Kristi",          nom:"Jõeäär",     org:"Tehnopol",                                  cat:"Innovation",     email:"info@tehnopol.ee",                      priorite:"basse",  mail:"Mail 3"},
+  {id:32, prenom:"–",               nom:"–",          org:"Tehnopol",                                  cat:"Innovation",     email:"info@tehnopol.ee",                      priorite:"basse",  mail:"Mail 3"},
+  {id:33, prenom:"–",               nom:"–",          org:"e-Estonia Briefing Centre",                 cat:"Innovation",     email:"briefing@eas.ee",                       priorite:"basse",  mail:"Mail 3"},
+  {id:34, prenom:"–",               nom:"–",          org:"Accelerate Estonia",                        cat:"Innovation",     email:"accelerate@accelerateestonia.ee",       priorite:"basse",  mail:"Mail 3"},
+  {id:35, prenom:"–",               nom:"–",          org:"TalTech – Engineering (Mech.)",             cat:"Innovation",     email:"info@taltech.ee",                       priorite:"moyenne",mail:"Mail 3"},
+  {id:36, prenom:"–",               nom:"–",          org:"TalTech – Engineering (Electro)",           cat:"Innovation",     email:"insener@taltech.ee",                    priorite:"moyenne",mail:"Mail 3"},
+  {id:37, prenom:"Ralf-Martin",     nom:"Soe",        org:"FinEst Centre for Smart Cities (TalTech)",  cat:"Smart City",     email:"finest@taltech.ee",                     priorite:"moyenne",mail:"Mail 5"},
+  {id:38, prenom:"–",               nom:"–",          org:"FinEst Centre for Smart Cities (TalTech)",  cat:"Smart City",     email:"finest@taltech.ee",                     priorite:"moyenne",mail:"Mail 5"},
+  {id:39, prenom:"–",               nom:"–",          org:"Tallinn City Government (Urban Mobility)",  cat:"Smart City",     email:"tallinn@tallinn.ee",                    priorite:"moyenne",mail:"Mail 5"},
+  {id:40, prenom:"–",               nom:"–",          org:"Tallinn City Government (Strategy)",        cat:"Smart City",     email:"strateegiakeskus@tallinnlv.ee",         priorite:"moyenne",mail:"Mail 5"},
+  {id:41, prenom:"Raimond",         nom:"Tamm",       org:"City of Tartu",                             cat:"Smart City",     email:"linnavalitsus@raad.tartu.ee",           priorite:"moyenne",mail:"Mail 5"},
+  {id:42, prenom:"–",               nom:"–",          org:"City Bike Tallinn (Partager OÜ)",           cat:"Smart City",     email:"info@citybike.ee",                      priorite:"basse",  mail:"Mail 5"},
+  {id:43, prenom:"–",               nom:"–",          org:"Visit Estonia (Enterprise Estonia)",        cat:"Tourisme",       email:"visitestonia@eas.ee",                   priorite:"moyenne",mail:"Mail 4"},
+  {id:44, prenom:"Rainer",          nom:"Aavik",      org:"Visit Estonia (Enterprise Estonia)",        cat:"Tourisme",       email:"visitestonia@eas.ee",                   priorite:"haute",  mail:"Mail 4"},
+  {id:45, prenom:"Marianna",        nom:"Bühler",     org:"DMC Nordic Estonia",                        cat:"Tourisme",       email:"marianna@dmc-nordic.com",               priorite:"haute",  mail:"Mail 4"},
+  {id:46, prenom:"–",               nom:"–",          org:"KuoniTumlare Baltics",                      cat:"Tourisme",       email:"baltics@kuonitumlare.com",               priorite:"basse",  mail:"Mail 4"},
+  {id:47, prenom:"Leelia",          nom:"Aavik",      org:"Travel Expert / Reisiekspert",              cat:"Tourisme",       email:"leelia.aavik@reisiekspert.eu",          priorite:"moyenne",mail:"Mail 4"},
+  {id:48, prenom:"–",               nom:"–",          org:"GoTravel",                                  cat:"Tourisme",       email:"incoming@gotravel.ee",                  priorite:"moyenne",mail:"Mail 4"},
+  {id:49, prenom:"Triinu",          nom:"Tammiste",   org:"E-Turist",                                  cat:"Tourisme",       email:"e-turist@e-turist.ee",                  priorite:"moyenne",mail:"Mail 4"},
+];
+
+const SECTIONS = [
+  { cat: "Sécurité",       emoji: "🔴", mail: "Mail 1", color: "red"    },
+  { cat: "Mobilité / Tech",emoji: "🔵", mail: "Mail 2", color: "blue"   },
+  { cat: "Innovation",     emoji: "🟢", mail: "Mail 3", color: "green"  },
+  { cat: "Smart City",     emoji: "🟣", mail: "Mail 5", color: "purple" },
+  { cat: "Tourisme",       emoji: "🟡", mail: "Mail 4", color: "yellow" },
+];
+
+const STATUS_OPTIONS = ["À envoyer","Envoyé","Répondu","RDV fixé","Non intéressé","Relance J12"];
+const STORAGE_KEY = "etricks_crm_v3";
+
+// ── STATE ─────────────────────────────────────────────────────────────────────
+let state = {};
+
+function loadState() {
+  try { state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { state = {}; }
+}
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  const ind = document.getElementById("saveIndicator");
+  ind.classList.add("show");
+  setTimeout(() => ind.classList.remove("show"), 2000);
+  updateStats();
+}
+function getContactState(id) {
+  if (!state[id]) state[id] = { statut: "À envoyer", dateEnvoi: "", note: "" };
+  return state[id];
+}
+
+// ── RENDER ────────────────────────────────────────────────────────────────────
+function catClass(cat) {
+  if (cat === "Mobilité / Tech") return "cat-Mobilité";
+  if (cat === "Smart City") return "cat-SmartCity";
+  return "cat-" + cat;
+}
+function prioriteLabel(p) {
+  if (p === "haute")   return "<span style='color:var(--red)'>⭐ Haute</span>";
+  if (p === "moyenne") return "<span style='color:var(--yellow)'>🔶 Moyenne</span>";
+  return "<span style='color:var(--green)'>✅ Complémentaire</span>";
+}
+function displayName(c) {
+  if (c.prenom === "–" && c.nom === "–") return c.org;
+  return `${c.prenom} ${c.nom}`.trim();
+}
+
+function renderCard(c) {
+  const s = getContactState(c.id);
+  const name = displayName(c);
+  const isOrg = c.prenom === "–";
+  const opts = STATUS_OPTIONS.map(o =>
+    `<option value="${o}" ${s.statut===o?"selected":""}>${o}</option>`).join("");
+  const catBadgeClass = catClass(c.cat);
+
+  return `<div class="card" data-id="${c.id}" data-cat="${c.cat}" data-org="${c.org.toLowerCase()}" data-name="${name.toLowerCase()}">
+    <div class="card-top">
+      <div class="card-identity">
+        <div class="card-name">${name}</div>
+        ${!isOrg ? `<div class="card-title">${c.org}</div>` : ""}
+      </div>
+      <span class="cat-badge ${catBadgeClass}">${c.cat === "Mobilité / Tech" ? "🔵 Mobilité" : c.cat === "Smart City" ? "🟣 Smart City" : c.cat === "Sécurité" ? "🔴 Sécu" : c.cat === "Innovation" ? "🟢 Innovation" : "🟡 Tourisme"}</span>
+    </div>
+    <div class="card-email"><a href="mailto:${c.email}">${c.email}</a></div>
+    <div class="card-fields">
+      <div class="field-row">
+        <span class="field-label">Statut</span>
+        <select class="status-select" data-v="${s.statut}" onchange="updateField(${c.id},'statut',this.value);this.setAttribute('data-v',this.value)">
+          ${opts}
+        </select>
+      </div>
+      <div class="field-row">
+        <span class="field-label">Date envoi</span>
+        <input type="date" class="date-input" value="${s.dateEnvoi}" onchange="updateField(${c.id},'dateEnvoi',this.value)">
+      </div>
+      <textarea class="note-input" placeholder="Notes, réponse, prochaine étape…" onblur="updateField(${c.id},'note',this.value)">${s.note}</textarea>
+    </div>
+    <div class="priority-row">
+      <div class="priority-dot ${c.priorite==='haute'?'active-high':''}" title="Haute" style="cursor:default"></div>
+      <div class="priority-dot ${c.priorite==='moyenne'?'active-medium':''}" title="Moyenne" style="cursor:default"></div>
+      <div class="priority-dot ${c.priorite==='basse'?'active-low':''}" title="Complémentaire" style="cursor:default"></div>
+      <span class="priority-label" style="margin-left:6px;font-size:0.62rem">${prioriteLabel(c.priorite)}</span>
+      <span style="margin-left:auto;font-size:0.6rem;color:var(--muted);font-family:'DM Mono',monospace">${c.mail}</span>
+    </div>
+  </div>`;
+}
+
+function renderAll() {
+  const main = document.getElementById("mainContent");
+  let html = "";
+  for (const sec of SECTIONS) {
+    const contacts = CONTACTS.filter(c => c.cat === sec.cat);
+    html += `<h3 class="section-title">${sec.emoji} ${sec.cat} — ${sec.mail} <span class="section-count">${contacts.length}</span></h3>`;
+    html += `<div class="cards-grid">`;
+    for (const c of contacts) html += renderCard(c);
+    html += `</div>`;
+  }
+  main.innerHTML = html;
+}
+
+// ── UPDATES ───────────────────────────────────────────────────────────────────
+function updateField(id, field, value) {
+  if (!state[id]) state[id] = { statut: "À envoyer", dateEnvoi: "", note: "" };
+  state[id][field] = value;
+  saveState();
+}
+
+function updateStats() {
+  const vals = Object.values(state);
+  const sent    = vals.filter(v => ["Envoyé","Répondu","RDV fixé","Relance J12"].includes(v.statut)).length;
+  const replied = vals.filter(v => v.statut === "Répondu").length;
+  const rdv     = vals.filter(v => v.statut === "RDV fixé").length;
+  const pending = CONTACTS.length - vals.filter(v => v.statut !== "À envoyer").length;
+  document.getElementById("statSent").textContent    = sent;
+  document.getElementById("statReplied").textContent = replied;
+  document.getElementById("statRdv").textContent     = rdv;
+  document.getElementById("statPending").textContent = Math.max(0, pending);
+}
+
+// ── FILTERS ───────────────────────────────────────────────────────────────────
+function filterCards(btn) {
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  const f = btn.dataset.filter;
+  document.querySelectorAll(".card").forEach(card => {
+    card.classList.toggle("hidden", f !== "all" && card.dataset.cat !== f);
+  });
+  document.querySelectorAll(".section-title, .cards-grid").forEach(el => el.style.display = "");
+}
+
+function filterStatus(btn) {
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  const f = btn.dataset.filter;
+  document.querySelectorAll(".card").forEach(card => {
+    const id = card.dataset.id;
+    const s = state[id]?.statut || "À envoyer";
+    card.classList.toggle("hidden", s !== f);
+  });
+}
+
+function searchCards(q) {
+  q = q.toLowerCase();
+  document.querySelectorAll(".card").forEach(card => {
+    const match = card.dataset.name.includes(q) || card.dataset.org.includes(q) ||
+      card.querySelector(".card-email").textContent.toLowerCase().includes(q);
+    card.classList.toggle("hidden", !match);
+  });
+}
+
+// ── EXPORT / IMPORT ───────────────────────────────────────────────────────────
+function exportData() {
+  const data = { version: 3, timestamp: new Date().toISOString(), state };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `ETRICKS_CRM_${new Date().toISOString().split("T")[0]}.json`;
+  a.click();
+}
+
+function importData() {
+  const input = document.createElement("input");
+  input.type = "file"; input.accept = ".json";
+  input.onchange = e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        state = data.state || data;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        renderAll();
+        updateStats();
+        alert("✅ Données importées avec succès !");
+      } catch { alert("❌ Fichier JSON invalide."); }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+function resetAll() {
+  if (confirm("Réinitialiser tous les statuts ? Cette action est irréversible.")) {
+    state = {};
+    localStorage.removeItem(STORAGE_KEY);
+    renderAll();
     updateStats();
-    saveData();
   }
+}
 
-  // ---- Filter ----
-  function filterContacts(cat) {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    event.target.classList.add('active');
-
-    const tables = document.querySelectorAll('table[data-cat]');
-    const titles = document.querySelectorAll('.section-title[data-cat]');
-
-    if (cat === 'all') {
-      tables.forEach(t => t.style.display = '');
-      titles.forEach(t => t.style.display = '');
-    } else {
-      tables.forEach(t => {
-        t.style.display = t.dataset.cat === cat ? '' : 'none';
-      });
-      titles.forEach(t => {
-        t.style.display = t.dataset.cat === cat ? '' : 'none';
-      });
-    }
-  }
-
-  // ---- Stats ----
-  function updateStats() {
-    const selects = document.querySelectorAll('.status-select');
-    let sent = 0, replied = 0, meeting = 0;
-    selects.forEach(s => {
-      if (s.value === 's-sent') sent++;
-      if (s.value === 's-replied') replied++;
-      if (s.value === 's-meeting') meeting++;
-    });
-    const total = selects.length;
-    document.getElementById('stat-sent').textContent = sent + replied + meeting;
-    document.getElementById('stat-replied').textContent = replied + meeting;
-    document.getElementById('stat-meeting').textContent = meeting;
-
-    document.getElementById('prog-sent').style.width = ((sent / total) * 100) + '%';
-    document.getElementById('prog-replied').style.width = ((replied / total) * 100) + '%';
-    document.getElementById('prog-meeting').style.width = ((meeting / total) * 100) + '%';
-  }
-
-  // ---- Save / Load (localStorage) ----
-  function saveData() {
-    const rows = document.querySelectorAll('tbody tr[data-cat]');
-    const data = [];
-    rows.forEach((row, i) => {
-      const select = row.querySelector('.status-select');
-      const date = row.querySelector('input[type="date"]');
-      const note = row.querySelector('.note-input');
-      data.push({
-        status: select ? select.value : '',
-        date: date ? date.value : '',
-        note: note ? note.value : ''
-      });
-    });
-    localStorage.setItem('etricks_crm_tallinn', JSON.stringify(data));
-    const confirm = document.getElementById('save-confirm');
-    confirm.style.display = 'inline';
-    setTimeout(() => confirm.style.display = 'none', 2000);
-  }
-
-  function loadData() {
-    const saved = localStorage.getItem('etricks_crm_tallinn');
-    if (!saved) return;
-    const data = JSON.parse(saved);
-    const rows = document.querySelectorAll('tbody tr[data-cat]');
-    rows.forEach((row, i) => {
-      if (!data[i]) return;
-      const select = row.querySelector('.status-select');
-      const date = row.querySelector('input[type="date"]');
-      const note = row.querySelector('.note-input');
-      if (select && data[i].status) {
-        select.value = data[i].status;
-        updateStatus(select);
-      }
-      if (date && data[i].date) date.value = data[i].date;
-      if (note && data[i].note) note.value = data[i].note;
-    });
-    updateStats();
-  }
-
-  // Auto-save on any change
-  document.addEventListener('change', () => saveData());
-  document.addEventListener('input', () => { updateStats(); });
-
-  // Load on start
-  window.addEventListener('load', loadData);
+// ── INIT ──────────────────────────────────────────────────────────────────────
+loadState();
+renderAll();
+updateStats();
 </script>
-
 </body>
 </html>
